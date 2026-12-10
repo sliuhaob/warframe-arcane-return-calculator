@@ -4,6 +4,8 @@
 
 获取 Warframe Market 的 PC Cross Play 满级赋能近 48 小时成交数据，按洛德赋能组合包分类，计算包含“分解为荧尘后继续投入原组合包”的长期收益，并生成 Excel。
 
+v1.2 的奖池对应《Warframe》45.0，共 10 个洛德组合包。Jade 之影赋能组合包有 9 项等权奖励。科维兽包移出其中 5 项，剩余 4 项稀有奖励各占单抽的 12.5%。奥斯唐与索拉里斯包的普通、罕见、稀有档权重均为 60%、30%、10%。
+
 ## 使用 Windows ZIP
 
 从 GitHub Releases 下载 `Warframe-Arcane-Return-Updater-Windows-x64.zip`，完整解压后双击 `Warframe赋能收益表更新器.exe`，不需要安装 Python。不要只把 EXE 单独移出解压目录。
@@ -99,6 +101,8 @@ V = A + BA + B²A + … = A / (1 - B)
 
 - [Warframe Market API](https://docs.warframe.market/docs/api/overview/)
 - [Warframe Wiki Module:Arcane/data](https://warframe.fandom.com/wiki/Module:Arcane/data)
+- [45.0 游戏配置中的组合包奖池和逐抽权重](https://github.com/calamity-inc/warframe-packages-bin-data/tree/2e38cf9ddbe53fce42a911f0f0d3c69c6db18e16/Lotus/Types/BoosterPacks)
+- [赋能游戏数据中的分解荧尘数值（distillPointValue）](https://github.com/calamity-inc/warframe-public-export-plus/blob/930e171eb426373c2accff86f0ec2579c38d2a19/ExportArcanes.json)
 
 组合包奖池与权重维护在 `warframe_arcane_prices.py` 的 `PACKS` 常量中。本项目与 Digital Extremes、Warframe Market 无隶属关系。
 

@@ -27,7 +27,7 @@ API_BASE = "https://api.warframe.market/v2"
 STATS_API_BASE = "https://api.warframe.market/v1"
 FANDOM_API_BASE = "https://warframe.fandom.com/api.php"
 FANDOM_DISSOLUTION_DATA_TITLE = "Module:Arcane/data"
-USER_AGENT = "WarframeArcaneReturnCalculator/1.0 (+https://github.com/sliuhaob/warframe-arcane-return-calculator)"
+USER_AGENT = "WarframeArcaneReturnCalculator/1.2 (+https://github.com/sliuhaob/warframe-arcane-return-calculator)"
 ARCANE_TAG = "arcane_enhancement"
 DEFAULT_MIN_DAILY_VOLUME = 10
 SECONDARY_FILTER_MIN_DAILY_VOLUME = 10
@@ -41,13 +41,15 @@ MIN_REQUEST_INTERVAL_SECONDS = 0.4
 PLATFORMS = ("pc", "ps4", "xbox", "switch", "mobile")
 ITEM_LANGUAGE = "zh-hans"
 
-# The current public wiki data predates these three Höllvania legendary Arcanes.
-# They use the 84-Vosfor legendary value used by the other non-Eidolon legendary
-# Arcane Collection rewards. Exact values from the wiki data always take priority.
+# Values for rewards missing from the Fandom module (ExportArcanes.distillPointValue).
 DISSOLUTION_VOSFOR_OVERRIDES_BY_SLUG = {
     "arcane_escapist": 84,
     "arcane_hot_shot": 84,
     "arcane_universal_fallout": 84,
+    "arcane_sculptor": 24,
+    "primary_compression": 24,
+    "secondary_cryogenic": 24,
+    "melee_assimilation": 24,
 }
 
 
@@ -139,11 +141,6 @@ PACKS: tuple[ArcanePack, ...] = (
                 "稀有",
                 0.50,
                 (
-                    "arcane_battery",
-                    "arcane_ice_storm",
-                    "secondary_fortifier",
-                    "secondary_surge",
-                    "melee_afflictions",
                     "melee_animosity",
                     "melee_exposure",
                     "melee_influence",
@@ -151,6 +148,27 @@ PACKS: tuple[ArcanePack, ...] = (
                 ),
             ),
             PackTier("传奇", 0.05, ("melee_crescendo", "melee_duplicate")),
+        ),
+    ),
+    ArcanePack(
+        "Jade 之影赋能组合包",
+        "Jade Shadows Arcane Collection",
+        (
+            PackTier(
+                "稀有",
+                1.0,
+                (
+                    "arcane_ice_storm",
+                    "arcane_battery",
+                    "secondary_surge",
+                    "secondary_fortifier",
+                    "melee_afflictions",
+                    "primary_compression",
+                    "arcane_sculptor",
+                    "secondary_cryogenic",
+                    "melee_assimilation",
+                ),
+            ),
         ),
     ),
     ArcanePack(
@@ -285,7 +303,7 @@ PACKS: tuple[ArcanePack, ...] = (
         "奥斯唐赋能组合包",
         "Ostron Arcane Collection",
         (
-            PackTier("普通", 0.10, ("magus_husk", "magus_vigor", "virtuos_null", "virtuos_tempo")),
+            PackTier("普通", 0.60, ("magus_husk", "magus_vigor", "virtuos_null", "virtuos_tempo")),
             PackTier(
                 "罕见",
                 0.30,
@@ -301,7 +319,7 @@ PACKS: tuple[ArcanePack, ...] = (
             ),
             PackTier(
                 "稀有",
-                0.60,
+                0.10,
                 (
                     "exodia_brave",
                     "exodia_force",
@@ -321,7 +339,7 @@ PACKS: tuple[ArcanePack, ...] = (
         (
             PackTier(
                 "普通",
-                0.15,
+                0.60,
                 (
                     "magus_accelerant",
                     "magus_anomaly",
@@ -332,10 +350,10 @@ PACKS: tuple[ArcanePack, ...] = (
                     "virtuos_surge",
                 ),
             ),
-            PackTier("罕见", 0.15, ("magus_glitch", "magus_repair", "virtuos_forge", "virtuos_trojan")),
+            PackTier("罕见", 0.30, ("magus_glitch", "magus_repair", "virtuos_forge", "virtuos_trojan")),
             PackTier(
                 "稀有",
-                0.70,
+                0.10,
                 (
                     "pax_bolt",
                     "pax_charge",
