@@ -1,4 +1,5 @@
 $ErrorActionPreference = "Stop"
+$env:PYTHONUTF8 = "1"
 Set-Location -LiteralPath $PSScriptRoot
 
 $BuildEnvironment = Join-Path $PSScriptRoot ".build-venv"
